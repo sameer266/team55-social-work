@@ -25,7 +25,7 @@ export default function WhatWeDoPage() {
           </>
         }
         description="Forest clean-ups and tree planting, blood donation camps, road-safety signs and water stalls, and charity rides to rural schools."
-        imageSrc={photos.teamGroupPark.src}
+        imageSrc={photos.cleanupDriveBags.src}
         jumpLinks={focusAreas.map((area) => ({ href: `/what-we-do/${area.slug}`, label: area.title }))}
       />
 

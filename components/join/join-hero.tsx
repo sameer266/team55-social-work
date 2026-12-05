@@ -12,6 +12,7 @@ export function JoinHero() {
       }
       description="Whether you can spare 2 hours a week or 20, there is meaningful work waiting for you. No experience needed, just the will to show up."
       imageSrc={photos.teamGroupTent.src}
+      imagePosition="50% 12%"
       jumpLinks={[
         { href: "#options", label: "Ways to help" },
         { href: "#how-it-works", label: "How it works" },

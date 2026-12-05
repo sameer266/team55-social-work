@@ -14,16 +14,38 @@ interface PageHeroProps {
   breadcrumb?: { href: string; label: string }[]
   /** Optional in-page or related links shown as pills under the description */
   jumpLinks?: { href: string; label: string }[]
+  /**
+   * Which part of the photo stays in view when the wide banner crops it (CSS object-position).
+   * Group photos have faces in the upper part, so the default leans towards the top instead of the centre.
+   */
+  imagePosition?: string
 }
 
 /**
  * The one hero used on every inner page. Same height, overlay and type scale everywhere,
  * so moving between pages never changes the frame.
  */
-export function PageHero({ tagline, title, description, imageSrc, centered = false, breadcrumb, jumpLinks }: PageHeroProps) {
+export function PageHero({
+  tagline,
+  title,
+  description,
+  imageSrc,
+  centered = false,
+  breadcrumb,
+  jumpLinks,
+  imagePosition = "50% 30%",
+}: PageHeroProps) {
   return (
-    <section className="relative isolate flex min-h-[420px] items-end overflow-hidden bg-foreground sm:min-h-[480px] lg:min-h-[540px]">
-      <Image src={imageSrc} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
+    <section className="relative isolate flex min-h-[440px] items-end overflow-hidden bg-foreground sm:min-h-[500px] lg:min-h-[600px]">
+      <Image
+        src={imageSrc}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+        style={{ objectPosition: imagePosition }}
+      />
       {/* Forest-ink overlay keeps photos on-palette and text readable */}
       <div
         className={cn(

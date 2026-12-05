@@ -11,7 +11,8 @@ export function AboutHero() {
         </>
       }
       description="We are a young volunteer group from Bhaktapur, started in 2024, who believe service to the community is the best kind of leadership."
-      imageSrc={photos.communityVisit.src}
+      imageSrc={photos.teamGroupPark.src}
+      imagePosition="50% 85%"
       jumpLinks={[
         { href: "#story", label: "Our story" },
         { href: "#mission", label: "Mission & vision" },

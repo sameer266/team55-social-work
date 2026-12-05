@@ -182,6 +182,6 @@ export const galleryHighlights: GalleryHighlight[] = [
   { photo: photos.cleanupForestPath, title: "Forest clean-up", category: "Environment" },
   { photo: photos.bloodDonorBanner, title: "Donors at the camp", category: "Healthcare" },
   { photo: photos.roadSafetySign, title: "Road safety signs", category: "Community" },
-  { photo: photos.teamNamaste, title: "The team", category: "Community" },
+  { photo: photos.cleanupGroupForest, title: "The team, 50+ strong", category: "Community" },
   { photo: photos.thorongLaFlag, title: "Our flag at Thorong La", category: "Community" },
 ]
