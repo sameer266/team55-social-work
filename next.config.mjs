@@ -4,7 +4,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    // Images are resized per device so `sizes` works. Add any new remote image host here.
+    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
 }
 

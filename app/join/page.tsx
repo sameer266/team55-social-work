@@ -7,7 +7,7 @@ import { FAQ } from "@/components/join/faq"
 
 export const metadata: Metadata = {
   title: "Join Us - Team555 Nepal",
-  description: "Become part of Nepal's largest youth service movement. Volunteer, donate, or partner with us to make a difference.",
+  description: "Join Team555, a young volunteer group in Bhaktapur. Volunteer, donate, or partner with us on clean-ups, blood donation camps, and more.",
 }
 
 // Flow: choose a path -> see what happens next -> apply -> answer remaining doubts

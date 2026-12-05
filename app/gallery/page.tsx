@@ -14,14 +14,8 @@ export default function GalleryPage() {
       <GalleryHero />
       <GalleryGrid />
       <NextStep
-        eyebrow="Be part of the story"
-        title={
-          <>
-            Be in the <em>next photo</em>
-          </>
-        }
+        title="Be in the next photo"
         description="Every moment here started with someone deciding to show up. Find a project near you and join the next one."
-        primary={{ href: "/join", label: "Become a volunteer" }}
         secondary={{ href: "/projects", label: "Browse projects" }}
       />
     </>

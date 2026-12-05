@@ -1,6 +1,5 @@
 import { Metadata } from "next"
 import { ProjectsHero } from "@/components/projects/projects-hero"
-import { ImpactMetrics } from "@/components/projects/impact-metrics"
 import { AllProjects } from "@/components/projects/all-projects"
 import { GetInvolved } from "@/components/projects/get-involved"
 
@@ -13,7 +12,7 @@ export default function ProjectsPage() {
   return (
     <>
       <ProjectsHero />
-      <ImpactMetrics />
+      {/* Straight from the hero into the filterable list: the site-wide figures already live on the home page */}
       <AllProjects />
       <GetInvolved />
     </>

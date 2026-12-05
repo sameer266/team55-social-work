@@ -22,7 +22,7 @@ export function ProjectCategories() {
             <button
               key={category.id}
               onClick={() => setActive(category.id)}
-              className={`flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full whitespace-nowrap text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-300 shrink-0 ${
+              className={`flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full whitespace-nowrap text-[11px] sm:text-xs font-bold tracking-wider transition-all duration-300 shrink-0 ${
                 active === category.id
                   ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105"
                   : "bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground border border-border/50 hover:border-primary/30"

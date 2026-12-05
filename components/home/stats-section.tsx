@@ -2,52 +2,46 @@
 
 import { useEffect, useRef, useState } from "react"
 import { SectionHeading } from "@/components/ui/section-heading"
-import { siteStats } from "@/lib/site-content"
+import { organization, siteStats } from "@/lib/site-content"
 
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
-  const [count, setCount] = useState(0)
+  // Start with the real figure so the server HTML (search engines, link previews, slow phones) never shows "0".
+  const [count, setCount] = useState(value)
   const ref = useRef<HTMLSpanElement>(null)
-  const [hasAnimated, setHasAnimated] = useState(false)
 
   useEffect(() => {
-    // Respect reduced-motion: show the final number straight away
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(value)
-      setHasAnimated(true)
-      return
-    }
+    const el = ref.current
+    // Reduced motion: keep the final number, no animation
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    // Already on screen: leave the real number rather than flashing to 0
+    if (el.getBoundingClientRect().top < window.innerHeight) return
 
+    setCount(0)
+    let timer: ReturnType<typeof setInterval> | undefined
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true)
-          const duration = 2000
-          const steps = 60
-          const increment = value / steps
-          let current = 0
-          const timer = setInterval(() => {
-            current += increment
-            if (current >= value) {
-              setCount(value)
-              clearInterval(timer)
-            } else {
-              setCount(Math.floor(current))
-            }
-          }, duration / steps)
-        }
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        const steps = 60
+        let step = 0
+        timer = setInterval(() => {
+          step += 1
+          setCount(step >= steps ? value : Math.floor((value * step) / steps))
+          if (step >= steps) clearInterval(timer)
+        }, 2000 / steps)
       },
-      { threshold: 0.5 }
+      { threshold: 0.5 },
     )
+    observer.observe(el)
 
-    if (ref.current) {
-      observer.observe(ref.current)
+    return () => {
+      observer.disconnect()
+      clearInterval(timer)
     }
-
-    return () => observer.disconnect()
-  }, [value, hasAnimated])
+  }, [value])
 
   return (
-    <span ref={ref} className="font-serif text-5xl tabular-nums text-background sm:text-6xl">
+    <span ref={ref} className="font-display text-[2.625rem] tabular-nums text-background sm:text-6xl lg:text-7xl">
       {count.toLocaleString()}
       <span className="text-accent">{suffix}</span>
     </span>
@@ -56,33 +50,25 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
 
 export function StatsSection() {
   return (
-    <section className="section-y bg-foreground">
+    <section className="section-y bg-primary">
       <div className="site-container">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              tone="dark"
-              eyebrow="Our impact"
-              title={
-                <>
-                  Numbers that <em>matter</em>
-                </>
-              }
-              description="Every figure is a person, a classroom, or a village that our volunteers have shown up for."
-            />
-          </div>
+        <SectionHeading
+          tone="dark"
+          title={`What we have done since ${organization.founded}`}
+          description="We are a young group, so we keep our numbers honest: these are events we have photos of."
+          className="mb-12 lg:mb-16"
+        />
 
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-7 lg:gap-x-10">
-            {siteStats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse border-t border-background/15 pt-6">
-                <dt className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-background/60">{stat.label}</dt>
-                <dd>
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10">
+          {siteStats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse border-t border-background/25 pt-6">
+              <dt className="mt-2 text-base text-background/80">{stat.label}</dt>
+              <dd>
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

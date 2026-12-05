@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight, ArrowUpRight, ChevronDown, Heart, Mail, Menu, Phone, X } from "lucide-react"
 import { focusAreas } from "@/lib/focus-areas"
-import { siteContact } from "@/lib/site-content"
+import { joinCtaLabel, siteContact } from "@/lib/site-content"
 import { cn } from "@/lib/utils"
 
 type NavLink = { href: string; label: string; hasMenu?: boolean }
@@ -112,10 +112,7 @@ export function Navbar() {
             <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-border lg:h-11 lg:w-11">
               <Image src="/images/team-555-logo.jpg" alt="" width={44} height={44} className="object-cover" priority />
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-serif text-xl font-semibold text-foreground">Team555</span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Nepal</span>
-            </span>
+            <span className="font-display text-2xl text-foreground">Team555</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -150,20 +147,20 @@ export function Navbar() {
                         menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
                       )}
                     >
-                      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-foreground/10">
+                      <div className="overflow-hidden rounded-lg border border-border bg-card shadow-2xl shadow-foreground/10">
                         <ul className="grid grid-cols-2 gap-1 p-3">
                           {focusAreas.map((area) => (
                             <li key={area.slug}>
                               <Link
                                 href={`/what-we-do/${area.slug}`}
                                 tabIndex={menuOpen ? undefined : -1}
-                                className="group flex gap-4 rounded-xl p-4 transition-colors hover:bg-secondary"
+                                className="group flex gap-4 rounded-md p-4 transition-colors hover:bg-secondary"
                               >
-                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                                   <area.icon className="h-5 w-5" aria-hidden="true" />
                                 </span>
                                 <span>
-                                  <span className="block font-serif text-lg leading-tight text-foreground">{area.title}</span>
+                                  <span className="block font-display text-lg leading-tight text-foreground">{area.title}</span>
                                   <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{area.summary}</span>
                                 </span>
                               </Link>
@@ -201,16 +198,16 @@ export function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href="/join#donate"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-marigold px-5 text-sm font-semibold text-marigold-foreground transition-colors hover:bg-marigold/85"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-marigold px-5 text-sm font-semibold text-marigold-foreground transition-colors hover:bg-marigold/85"
             >
               <Heart className="h-4 w-4" aria-hidden="true" />
               Donate
             </Link>
             <Link
               href="/join"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
-              Become a Member
+              {joinCtaLabel}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -258,7 +255,7 @@ export function Navbar() {
                     aria-current={active ? "page" : undefined}
                     tabIndex={isOpen ? undefined : -1}
                     className={cn(
-                      "flex items-center justify-between py-4 font-serif text-2xl transition-colors",
+                      "flex items-center justify-between py-4 font-display text-2xl transition-colors",
                       active ? "text-accent-ink" : "text-foreground hover:text-accent-ink",
                     )}
                   >
@@ -302,13 +299,13 @@ export function Navbar() {
               tabIndex={isOpen ? undefined : -1}
               className="flex h-12 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
             >
-              Become a Member
+              {joinCtaLabel}
             </Link>
           </div>
 
           {/* Contact Info */}
           <div className="mt-auto space-y-3 pt-10 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Get in touch</p>
+            <p className="text-xs font-semibold text-muted-foreground">Get in touch</p>
             <a
               href={`mailto:${siteContact.email}`}
               tabIndex={isOpen ? undefined : -1}

@@ -64,7 +64,7 @@ export function ImpactSection() {
     <section className="py-20 md:py-28 bg-primary">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <p className="text-sm uppercase tracking-widest text-primary-foreground/70 mb-2 font-medium">Our Reach</p>
+          <p className="text-sm tracking-widest text-primary-foreground/70 mb-2 font-medium">Our Reach</p>
           <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground">
             The Numbers That Matter
           </h2>

@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/ui/page-hero"
+import { photos } from "@/lib/media"
 
 export function JoinHero() {
   return (
@@ -10,7 +11,7 @@ export function JoinHero() {
         </>
       }
       description="Whether you can spare 2 hours a week or 20, there is meaningful work waiting for you. No experience needed, just the will to show up."
-      imageSrc="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&q=80"
+      imageSrc={photos.teamGroupTent.src}
       jumpLinks={[
         { href: "#options", label: "Ways to help" },
         { href: "#how-it-works", label: "How it works" },

@@ -11,18 +11,11 @@ export function FeaturedWorkSection() {
     <section className="section-y bg-background">
       <div className="site-container">
         {/* Header */}
-        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="Featured projects"
-            title={
-              <>
-                Practical work, <em>rooted in community</em>
-              </>
-            }
-          />
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between lg:mb-16">
+          <SectionHeading title="Practical work, rooted in community" />
           <Link
             href="/projects"
-            className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full border border-foreground/20 px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background md:self-auto"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-semibold text-foreground underline decoration-foreground/30 underline-offset-8 hover:decoration-foreground md:self-auto"
           >
             View all projects
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

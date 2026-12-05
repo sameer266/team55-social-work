@@ -27,13 +27,12 @@ export function JoinForm() {
   }
 
   return (
-    <section id="register" className="section-y bg-secondary">
+    <section id="register" className="section-y bg-background">
       <div className="site-container">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Intro + contact */}
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="Register"
               title={
                 <>
                   Join <em>Team555</em>
@@ -43,7 +42,7 @@ export function JoinForm() {
             />
 
             <address className="mt-10 space-y-4 border-t border-border pt-8 not-italic">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Prefer to talk first?</p>
+              <p className="text-xs font-semibold text-muted-foreground">Prefer to talk first?</p>
               <a href={`mailto:${siteContact.email}`} className="flex items-center gap-3 text-sm text-foreground hover:text-accent-ink">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-accent-ink ring-1 ring-border">
                   <Mail className="h-4 w-4" aria-hidden="true" />
@@ -67,7 +66,7 @@ export function JoinForm() {
 
           {/* Form */}
           <div className="lg:col-span-7">
-            <form className="space-y-6 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-10">
+            <form className="space-y-6 rounded-lg border border-border bg-card p-6 sm:p-10">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="join-first-name" className={labelClass}>First name</label>
@@ -139,7 +138,7 @@ export function JoinForm() {
 
               <button
                 type="submit"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="btn w-full bg-crimson text-crimson-foreground hover:bg-crimson/90"
               >
                 Submit Application
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

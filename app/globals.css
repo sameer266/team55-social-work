@@ -5,97 +5,81 @@
 
 /*
  * Team555 design system
- * Ivory paper, deep forest ink, one brand green. Dark sections use the ink (bg-foreground),
- * so the whole site shares a single green-tinted palette instead of pure black.
+ * Colours come straight from the logo and Nepal's flag: crimson and flag blue on clean white.
+ * Navy ink carries text and dark bands; marigold (Tihar garlands) is kept for giving only.
  */
 :root {
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.23 0.03 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.23 0.03 160);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.23 0.03 160);
-  /* Primary = forest. Buttons, active states, key links. */
-  --primary: oklch(0.36 0.075 156);
-  --primary-foreground: oklch(0.985 0.006 85);
-  /* Secondary / muted = warm sand, for alternating section bands. */
-  --secondary: oklch(0.958 0.012 85);
-  --secondary-foreground: oklch(0.23 0.03 160);
-  --muted: oklch(0.958 0.012 85);
-  --muted-foreground: oklch(0.46 0.02 160);
-  /* Accent = brand green, for use on dark surfaces and as a fill with dark text. */
-  --accent: oklch(0.78 0.13 148);
-  --accent-foreground: oklch(0.2 0.04 155);
-  /* Accent ink = the same green, dark enough to pass contrast as text on ivory. */
-  --accent-ink: oklch(0.46 0.11 152);
-  /* Marigold = giving. Reserved for donation actions only, so the Donate call always stands out. */
-  --marigold: oklch(0.8 0.145 72);
-  --marigold-foreground: oklch(0.23 0.03 160);
-  /* Marigold ink = darker marigold for icons on ivory. */
-  --marigold-ink: oklch(0.55 0.13 60);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.87 0.014 85);
-  --ring: oklch(0.46 0.11 152);
-  --chart-1: oklch(0.36 0.075 156);
-  --chart-2: oklch(0.78 0.13 148);
-  --chart-3: oklch(0.8 0.145 72);
-  --chart-4: oklch(0.65 0.02 160);
-  --chart-5: oklch(0.85 0.02 85);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0.006 85);
-  --sidebar-foreground: oklch(0.23 0.03 160);
-  --sidebar-primary: oklch(0.36 0.075 156);
-  --sidebar-primary-foreground: oklch(0.985 0.006 85);
-  --sidebar-accent: oklch(0.958 0.012 85);
-  --sidebar-accent-foreground: oklch(0.23 0.03 160);
-  --sidebar-border: oklch(0.9 0.012 85);
-  --sidebar-ring: oklch(0.46 0.11 152);
+  /* Surfaces */
+  --background: #ffffff;
+  --foreground: #0b1f4b; /* navy ink: body text and dark bands (bg-foreground) */
+  --card: #ffffff;
+  --card-foreground: #0b1f4b;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f4b;
+  /* Primary = flag blue. Secondary buttons, links, the impact band. */
+  --primary: #003893;
+  --primary-foreground: #ffffff;
+  /* Secondary / muted = snow, a cool grey-blue for alternating bands. */
+  --secondary: #f1f4f8;
+  --secondary-foreground: #0b1f4b;
+  --muted: #f1f4f8;
+  --muted-foreground: #4b5a78;
+  /* Crimson = the flag red. The main "Volunteer with us" action and nothing louder. */
+  --crimson: #dc143c;
+  --crimson-foreground: #ffffff;
+  /* Accent = sky, for text and icons on dark (navy / flag blue / photo) surfaces. */
+  --accent: #9dbdff;
+  --accent-foreground: #0b1f4b;
+  /* Accent ink = crimson dark enough for small text and icons on white. */
+  --accent-ink: #c8102e;
+  /* Marigold = giving. Reserved for donation actions only, so Donate always stands out. */
+  --marigold: #f5a524;
+  --marigold-foreground: #0b1f4b;
+  --marigold-ink: #b36b00;
+  --destructive: #c8102e;
+  --destructive-foreground: #ffffff;
+  --border: #e1e6ee;
+  --input: #cdd5e1;
+  --ring: #003893;
+  --chart-1: #003893;
+  --chart-2: #dc143c;
+  --chart-3: #f5a524;
+  --chart-4: #9dbdff;
+  --chart-5: #4b5a78;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1f4b;
+  --sidebar-primary: #003893;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f4f8;
+  --sidebar-accent-foreground: #0b1f4b;
+  --sidebar-border: #e1e6ee;
+  --sidebar-ring: #003893;
 }
 
+/* The site is light-only today; these keep shadcn primitives sensible if a .dark wrapper is ever used. */
 .dark {
-  --background: oklch(0.17 0.02 160);
-  --foreground: oklch(0.96 0.008 85);
-  --card: oklch(0.21 0.022 160);
-  --card-foreground: oklch(0.96 0.008 85);
-  --popover: oklch(0.21 0.022 160);
-  --popover-foreground: oklch(0.96 0.008 85);
-  --primary: oklch(0.76 0.16 145);
-  --primary-foreground: oklch(0.2 0.04 155);
-  --secondary: oklch(0.24 0.022 160);
-  --secondary-foreground: oklch(0.96 0.008 85);
-  --muted: oklch(0.24 0.022 160);
-  --muted-foreground: oklch(0.7 0.015 160);
-  --accent: oklch(0.78 0.13 148);
-  --accent-foreground: oklch(0.2 0.04 155);
-  --accent-ink: oklch(0.8 0.15 145);
-  --marigold: oklch(0.8 0.145 72);
-  --marigold-foreground: oklch(0.2 0.03 160);
-  --marigold-ink: oklch(0.8 0.145 72);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.3 0.02 160);
-  --input: oklch(0.3 0.02 160);
-  --ring: oklch(0.76 0.16 145);
-  --chart-1: oklch(0.96 0.008 85);
-  --chart-2: oklch(0.76 0.16 145);
-  --chart-3: oklch(0.55 0.12 150);
-  --chart-4: oklch(0.55 0.02 160);
-  --chart-5: oklch(0.35 0.02 160);
-  --sidebar: oklch(0.21 0.022 160);
-  --sidebar-foreground: oklch(0.96 0.008 85);
-  --sidebar-primary: oklch(0.76 0.16 145);
-  --sidebar-primary-foreground: oklch(0.2 0.04 155);
-  --sidebar-accent: oklch(0.24 0.022 160);
-  --sidebar-accent-foreground: oklch(0.96 0.008 85);
-  --sidebar-border: oklch(0.3 0.02 160);
-  --sidebar-ring: oklch(0.76 0.16 145);
+  --background: #0b1f4b;
+  --foreground: #ffffff;
+  --card: #102a63;
+  --card-foreground: #ffffff;
+  --popover: #102a63;
+  --popover-foreground: #ffffff;
+  --primary: #9dbdff;
+  --primary-foreground: #0b1f4b;
+  --secondary: #13306f;
+  --secondary-foreground: #ffffff;
+  --muted: #13306f;
+  --muted-foreground: #b8c4dc;
+  --accent-ink: #ff8fa3;
+  --border: #1f3b7a;
+  --input: #1f3b7a;
+  --ring: #9dbdff;
 }
 
 @theme inline {
-  --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-serif: var(--font-display), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-mukta), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -109,6 +93,8 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-crimson: var(--crimson);
+  --color-crimson-foreground: var(--crimson-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-ink: var(--accent-ink);
@@ -125,9 +111,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -164,6 +150,22 @@
   }
 }
 
+/* Primary action: crimson, square-shouldered. Used by every "Volunteer with us" button. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -174,7 +176,9 @@
   }
   body {
     @apply bg-background font-sans text-foreground;
-    font-feature-settings: 'kern', 'liga', 'calt';
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: 'kern', 'liga';
     text-rendering: optimizeLegibility;
   }
   h1,
@@ -183,22 +187,23 @@
   h4 {
     text-wrap: balance;
   }
-  /* Display serif: optical sizing on, softened corners, slightly tighter tracking at large sizes */
-  .font-serif {
-    font-optical-sizing: auto;
-    font-variation-settings: 'SOFT' 50;
-    letter-spacing: -0.012em;
+  /* Display face: condensed and heavy, tight leading. Size and colour come from utilities. */
+  .font-display {
+    font-variation-settings: 'wdth' 80;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    line-height: 1;
   }
-  .font-serif em,
-  .font-serif.italic,
-  em.font-serif {
-    font-variation-settings: 'SOFT' 100;
+  /* Emphasis inside headlines stays in the headline's own voice: no italic, no colour switch. */
+  :is(h1, h2, h3) em {
+    font-style: normal;
+    color: inherit;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: color-mix(in oklch, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--crimson) 22%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--ring);

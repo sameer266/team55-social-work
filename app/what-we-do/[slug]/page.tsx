@@ -55,11 +55,12 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
       {/* Outcomes at a glance */}
       <section aria-label={`${area.title} results`} className="border-b border-border bg-card">
         <div className="site-container">
-          <dl className="grid grid-cols-2 divide-x divide-y divide-border lg:grid-cols-4 lg:divide-y-0">
+          {/* Two honest figures per area, side by side at every width */}
+          <dl className="grid grid-cols-2 divide-x divide-border">
             {area.outcomes.map((outcome) => (
               <div key={outcome.label} className="flex flex-col-reverse px-4 py-8 text-center sm:px-8 sm:py-10">
-                <dt className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{outcome.label}</dt>
-                <dd className="font-serif text-4xl text-foreground sm:text-5xl">{outcome.value}</dd>
+                <dt className="mt-2 text-sm font-semibold text-muted-foreground">{outcome.label}</dt>
+                <dd className="font-display text-4xl text-foreground sm:text-5xl">{outcome.value}</dd>
               </div>
             ))}
           </dl>
@@ -72,7 +73,6 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
               <SectionHeading
-                eyebrow="Why it matters"
                 title={
                   <>
                     The need behind <em>the work</em>
@@ -85,9 +85,9 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
                 ))}
               </div>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted lg:col-span-6">
               <Image src={area.image} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-              <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-xl bg-card text-primary shadow-lg">
+              <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-md bg-card text-primary shadow-lg">
                 <area.icon className="h-6 w-6" aria-hidden="true" />
               </span>
             </div>
@@ -98,30 +98,16 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
       {/* Approach */}
       <section className="section-y bg-secondary">
         <div className="site-container">
-          <div className="mb-14 lg:mb-16">
-            <SectionHeading
-              eyebrow="Our approach"
-              title={
-                <>
-                  How we make a <em>difference</em>
-                </>
-              }
-            />
-          </div>
-          <ol className="grid gap-5 md:grid-cols-3">
-            {area.approach.map((item, index) => (
-              <li key={item.title} className="rounded-2xl border border-border bg-card p-7 sm:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <item.icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-serif text-sm italic text-muted-foreground">0{index + 1}</span>
-                </div>
-                <h3 className="mt-6 font-serif text-2xl text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+          <SectionHeading title="How we make a difference" className="mb-12 lg:mb-16" />
+          {/* Three parallel strands of work, not a sequence, so no numbers: a ruled row of columns */}
+          <ul className="grid gap-x-10 md:grid-cols-3">
+            {area.approach.map((item) => (
+              <li key={item.title} className="border-t-2 border-foreground py-7">
+                <h3 className="font-display text-3xl text-foreground">{item.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{item.description}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
@@ -130,7 +116,6 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
         <div className="site-container">
           <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
-              eyebrow="Programs"
               title={
                 <>
                   Projects in <em>{area.title.toLowerCase()}</em>
@@ -158,18 +143,18 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
       {/* Other areas */}
       <section className="border-t border-border bg-background py-14">
         <div className="site-container">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Explore other areas</p>
+          <p className="mb-6 text-xs font-semibold text-muted-foreground">Explore other areas</p>
           <ul className="grid gap-3 sm:grid-cols-3">
             {otherAreas.map((other) => (
               <li key={other.slug}>
                 <Link
                   href={`/what-we-do/${other.slug}`}
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-ink/40"
+                  className="group flex items-center gap-4 rounded-md border border-border bg-card p-4 transition-colors hover:border-accent-ink/40"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <other.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="flex-1 font-serif text-lg text-foreground">{other.title}</span>
+                  <span className="flex-1 font-display text-lg text-foreground">{other.title}</span>
                   <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent-ink" aria-hidden="true" />
                 </Link>
               </li>

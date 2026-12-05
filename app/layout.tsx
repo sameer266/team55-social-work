@@ -1,30 +1,43 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { Archivo, Mukta } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 
-// Body: Plus Jakarta Sans, friendly and very legible at small sizes.
-const body = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// Body: Mukta (Ek Type). Latin + Devanagari in one family, so Nepali text sits naturally beside English.
+const body = Mukta({
+  subsets: ['latin', 'devanagari'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-body',
-});
+  variable: '--font-mukta',
+})
 
-// Display: Fraunces, a warm modern-classic serif with an expressive italic for emphasised words.
-const display = Fraunces({
-  subsets: ["latin"],
+// Display: Archivo with its width axis. Set condensed and heavy for banner-like headlines that echo the logo.
+const display = Archivo({
+  subsets: ['latin'],
   display: 'swap',
-  variable: '--font-display',
-  style: ['normal', 'italic'],
-  axes: ['opsz', 'SOFT'],
-});
+  variable: '--font-archivo',
+  axes: ['wdth'],
+})
+
+// Public URL used to build absolute links for social previews. Set NEXT_PUBLIC_SITE_URL in production.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://team555.org'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Team555 Nepal - Youth Service Organization',
   description: 'Empowering youth to build a better Nepal through community service, education, and environmental action.',
-  generator: 'v0.app',
+  // No og:title/description here, so each page's own <title> and description are used in previews.
+  // The preview image comes from app/opengraph-image.tsx.
+  openGraph: {
+    type: 'website',
+    siteName: 'Team555 Nepal',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
   icons: {
     icon: [
       {
@@ -45,7 +58,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f9f7f2',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({

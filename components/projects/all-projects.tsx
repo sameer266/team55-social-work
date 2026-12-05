@@ -147,8 +147,8 @@ export function AllProjects() {
         </div>
 
         {visible.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border px-6 py-20 text-center">
-            <p className="font-serif text-2xl text-foreground">No projects match your search.</p>
+          <div className="rounded-lg border border-dashed border-border px-6 py-20 text-center">
+            <p className="font-display text-2xl text-foreground">No projects match your search.</p>
             <p className="mt-2 text-sm text-muted-foreground">Try another word, or choose a different area.</p>
             <button
               type="button"

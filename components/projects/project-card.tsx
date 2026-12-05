@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: SocialProject }) {
       href={`/projects/${project.id}`}
       className="group block scroll-mt-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
-      <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+      <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-md bg-muted">
         <Image
           src={project.image}
           alt=""
@@ -20,8 +20,8 @@ export function ProjectCard({ project }: { project: SocialProject }) {
           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
       </div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-ink">{project.category}</p>
-      <h3 className="font-serif text-2xl leading-snug text-foreground transition-colors group-hover:text-accent-ink">
+      <p className="mb-2 text-sm font-semibold text-accent-ink">{project.category}</p>
+      <h3 className="font-display text-2xl leading-snug text-foreground transition-colors group-hover:text-accent-ink">
         {project.title}
       </h3>
       <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
@@ -53,9 +53,9 @@ export function FeaturedProjectCard({ project }: { project: SocialProject }) {
     <Link
       id={`project-${project.id}`}
       href={`/projects/${project.id}`}
-      className="group grid scroll-mt-40 overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:grid-cols-2"
+      className="group grid scroll-mt-40 gap-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 lg:grid-cols-2 lg:gap-12"
     >
-      <div className="relative min-h-[260px] overflow-hidden bg-muted lg:min-h-[440px]">
+      <div className="relative min-h-[260px] overflow-hidden rounded-md bg-muted lg:min-h-[440px]">
         <Image
           src={project.image}
           alt=""
@@ -64,11 +64,9 @@ export function FeaturedProjectCard({ project }: { project: SocialProject }) {
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>
-      <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent-ink">
-          Featured · {project.category}
-        </p>
-        <h3 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">{project.title}</h3>
+      <div className="flex flex-col justify-center">
+        <p className="mb-4 text-sm font-semibold text-accent-ink">{project.category}</p>
+        <h3 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">{project.title}</h3>
         <p className="mt-5 text-base leading-relaxed text-muted-foreground">{project.description}</p>
 
         <ul className="mt-7 space-y-2.5">

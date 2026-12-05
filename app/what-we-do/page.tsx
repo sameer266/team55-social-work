@@ -6,6 +6,7 @@ import { FocusAreasGrid } from "@/components/sections/focus-areas"
 import { HowWeWork } from "@/components/sections/how-we-work"
 import { GoalsSection } from "@/components/sections/goals-section"
 import { GetInvolved } from "@/components/projects/get-involved"
+import { photos } from "@/lib/media"
 
 export const metadata: Metadata = {
   title: "What We Do - Team555 Nepal",
@@ -23,8 +24,8 @@ export default function WhatWeDoPage() {
             Four areas, one <em>commitment</em>
           </>
         }
-        description="We focus where young volunteers can make the biggest difference: keeping children in school, restoring forests and rivers, bringing care to remote villages, and standing with communities after disaster."
-        imageSrc="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&q=80"
+        description="Forest clean-ups and tree planting, blood donation camps, road-safety signs and water stalls, and charity rides to rural schools."
+        imageSrc={photos.teamGroupPark.src}
         jumpLinks={focusAreas.map((area) => ({ href: `/what-we-do/${area.slug}`, label: area.title }))}
       />
 
@@ -32,13 +33,12 @@ export default function WhatWeDoPage() {
         <div className="site-container">
           <div className="mb-14 lg:mb-16">
             <SectionHeading
-              eyebrow="Our focus areas"
               title={
                 <>
                   Where our volunteers <em>show up</em>
                 </>
               }
-              description="Each area has its own programs, goals, and results. Choose one to see the full picture."
+              description="Each one has its own page with what we have done so far. Choose one to see the photos and details."
             />
           </div>
           <FocusAreasGrid />

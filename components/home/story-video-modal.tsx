@@ -54,7 +54,7 @@ export function StoryVideoModal({ isOpen, onClose }: StoryVideoModalProps) {
             className="w-full h-full object-contain bg-black"
           />
         </div>
-        <p className="text-center text-white/50 text-xs tracking-wide uppercase mt-6">
+        <p className="text-center text-white/50 text-xs tracking-wide mt-6">
           Our Impact Story — Team555 Nepal
         </p>
       </div>

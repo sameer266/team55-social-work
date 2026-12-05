@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUp, Facebook, Instagram, Twitter, Youtube, Mail, MapPin, Phone } from "lucide-react"
 import { focusAreas } from "@/lib/focus-areas"
-import { organization, siteContact } from "@/lib/site-content"
+import { joinCtaLabel, organization, siteContact } from "@/lib/site-content"
 
 const footerLinks = {
   explore: [
@@ -10,35 +10,38 @@ const footerLinks = {
     { href: "/what-we-do", label: "What We Do" },
     { href: "/projects", label: "Our Projects" },
     { href: "/gallery", label: "Gallery" },
-    { href: "/about#team", label: "Our Team" },
   ],
   getInvolved: [
-    { href: "/join", label: "Become a Member" },
-    { href: "/join#volunteer", label: "Volunteer" },
+    { href: "/join", label: joinCtaLabel },
     { href: "/join#donate", label: "Donate" },
     { href: "/join#partner", label: "Partner With Us" },
+    { href: "/join#event", label: "Host an Event" },
   ],
 }
 
+// Only profiles with a real URL in lib/site-content.ts are shown.
 const socialLinks = [
-  { href: "#", icon: Facebook, label: "Facebook" },
-  { href: "#", icon: Instagram, label: "Instagram" },
-  { href: "#", icon: Twitter, label: "Twitter" },
-  { href: "#", icon: Youtube, label: "YouTube" },
-]
+  { href: siteContact.social.facebook, icon: Facebook, label: "Facebook" },
+  { href: siteContact.social.instagram, icon: Instagram, label: "Instagram" },
+  { href: siteContact.social.twitter, icon: Twitter, label: "Twitter" },
+  { href: siteContact.social.youtube, icon: Youtube, label: "YouTube" },
+].filter((social) => social.href)
 
-const headingClass = "mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-accent"
+// Add { href: "/privacy", label: "Privacy Policy" } and { href: "/terms", label: "Terms of Service" } once those pages exist.
+const legalLinks: { href: string; label: string }[] = []
+
+const headingClass = "mb-5 text-xs font-semibold text-accent"
 const linkClass = "text-sm text-background/70 transition-colors hover:text-background"
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-foreground text-background">
+    <footer className="relative overflow-hidden border-t border-background/10 bg-foreground text-background">
       {/* Newsletter */}
       <div className="site-container pt-16 lg:pt-20">
-        <div className="grid items-center gap-8 rounded-2xl border border-background/10 bg-background/[0.04] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-8 rounded-lg border border-background/10 bg-background/[0.04] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="font-serif text-3xl text-background md:text-4xl">
-              Stay <em className="font-normal italic text-accent">connected</em>
+            <h2 className="font-display text-3xl text-background md:text-4xl">
+              Stay connected
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-background/65">
               Subscribe for updates on our projects and impact stories.
@@ -54,11 +57,11 @@ export function Footer() {
               autoComplete="email"
               required
               placeholder="Enter your email"
-              className="h-12 flex-1 rounded-full border border-background/15 bg-background/5 px-5 text-sm text-background placeholder:text-background/45 transition-colors focus:border-accent focus:outline-none focus-visible:outline-accent"
+              className="h-12 w-full rounded-md sm:w-auto sm:flex-1 border border-background/15 bg-background/5 px-5 text-sm text-background placeholder:text-background/45 transition-colors focus:border-accent focus:outline-none focus-visible:outline-accent"
             />
             <button
               type="submit"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-crimson px-6 text-sm font-semibold text-crimson-foreground transition-colors hover:bg-crimson/90"
             >
               Subscribe
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -77,8 +80,8 @@ export function Footer() {
                 <Image src="/images/team-555-logo.jpg" alt="" width={48} height={48} className="object-cover" />
               </span>
               <span className="leading-none">
-                <span className="block font-serif text-2xl font-semibold text-background">Team555</span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] text-background/50">
+                <span className="block font-display text-2xl font-semibold text-background">Team555</span>
+                <span className="mt-1 block text-[10px] font-semibold text-background/50">
                   Youth Service Nepal
                 </span>
               </span>
@@ -102,19 +105,23 @@ export function Footer() {
               </p>
             </address>
 
-            <ul className="mt-7 flex gap-2">
-              {socialLinks.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    aria-label={social.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-background/15 text-background/70 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground"
-                  >
-                    <social.icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {socialLinks.length > 0 && (
+              <ul className="mt-7 flex gap-2">
+                {socialLinks.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      aria-label={social.label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-background/15 text-background/70 transition-colors hover:border-accent hover:bg-crimson hover:text-crimson-foreground"
+                    >
+                      <social.icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Explore */}
@@ -162,13 +169,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Oversized wordmark: a quiet, classic sign-off */}
-      <div aria-hidden="true" className="site-container select-none">
-        <p className="-mb-[0.18em] font-serif text-[22vw] leading-none tracking-tight text-background/[0.05] lg:text-[13rem]">
-          Team555
-        </p>
-      </div>
-
       {/* Bottom */}
       <div className="relative border-t border-background/10">
         <div className="site-container flex flex-col items-center justify-between gap-4 py-6 md:flex-row">
@@ -176,12 +176,11 @@ export function Footer() {
             © {new Date().getFullYear()} Team555 Nepal. Serving communities since {organization.founded}.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="text-xs text-background/50 transition-colors hover:text-background">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="text-xs text-background/50 transition-colors hover:text-background">
-              Terms of Service
-            </Link>
+            {legalLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="text-xs text-background/50 transition-colors hover:text-background">
+                {link.label}
+              </Link>
+            ))}
             <a
               href="#main"
               className="inline-flex items-center gap-1.5 rounded-full border border-background/15 px-3 py-1.5 text-xs text-background/70 transition-colors hover:border-accent hover:text-accent"

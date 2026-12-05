@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/ui/page-hero"
+import { photos } from "@/lib/media"
 
 export function AboutHero() {
   return (
@@ -9,14 +10,13 @@ export function AboutHero() {
           Youth leading the way to a <em>stronger Nepal</em>
         </>
       }
-      description="We are a grassroots movement of young Nepalis united by a simple belief: that service to community is the highest form of leadership."
-      imageSrc="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1920&q=80"
+      description="We are a young volunteer group from Bhaktapur, started in 2024, who believe service to the community is the best kind of leadership."
+      imageSrc={photos.communityVisit.src}
       jumpLinks={[
         { href: "#story", label: "Our story" },
         { href: "#mission", label: "Mission & vision" },
         { href: "#values", label: "Values" },
         { href: "#journey", label: "Journey" },
-        { href: "#team", label: "Team" },
       ]}
     />
   )

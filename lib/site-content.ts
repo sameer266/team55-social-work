@@ -2,23 +2,34 @@
 // Change a value here and it updates on every page.
 
 import {
-  Award,
   BarChart3,
   Ear,
   GraduationCap,
+  HeartPulse,
   type LucideIcon,
   MapPinned,
-  Siren,
+  TrafficCone,
   Trees,
   Users,
   Workflow,
 } from "lucide-react"
+import { photos, type Photo } from "@/lib/media"
 
 export const siteContact = {
   email: "hello@team555.org",
   phone: "+977 1-456-7890",
-  address: "Thamel, Kathmandu, Nepal 44600",
+  address: "Bhaktapur, Nepal",
+  /** Public profile URLs. Leave a value empty and its icon is hidden in the footer. */
+  social: {
+    facebook: "",
+    instagram: "",
+    twitter: "",
+    youtube: "",
+  },
 }
+
+/** The one label for the main "join" action, used by every Join CTA so visitors always see the same words. */
+export const joinCtaLabel = "Volunteer with us"
 
 export type SiteStat = {
   value: number
@@ -26,25 +37,29 @@ export type SiteStat = {
   label: string
 }
 
+// Modest, checkable figures for a group founded in 2024. They are counted from the team's own photos
+// (group sizes, dated events in 2026). Update them here as the team records real totals.
 export const siteStats: SiteStat[] = [
-  { value: 500, suffix: "+", label: "Active volunteers" },
-  { value: 30, suffix: "+", label: "Projects delivered" },
-  { value: 15, suffix: "", label: "Districts reached" },
-  { value: 10000, suffix: "+", label: "Lives touched" },
+  { value: 50, suffix: "+", label: "Active volunteers" },
+  { value: 10, suffix: "+", label: "Events in 2026" },
+  { value: 4, suffix: "+", label: "Clean-up drives" },
+  { value: 2, suffix: "", label: "Blood donation camps" },
 ]
 
 export const formatStat = (stat: SiteStat) => `${stat.value.toLocaleString()}${stat.suffix}`
 
 export const organization = {
-  founded: 2018,
+  founded: 2024,
   totalDistricts: 77,
+  /** Where the team is based and most of its work happens today. */
+  base: "Bhaktapur",
   mission:
-    "To empower young Nepalis to build a better Nepal through community service, education, environmental action, and health.",
+    "To bring young Nepalis together for practical community service: cleaner forests and streets, safer roads, blood for people who need it, and support for students.",
   vision: "A Nepal where every community, however remote, has young people ready to stand beside it.",
   philosophy: "We are not waiting to grow up to change Nepal. We are changing it now.",
   whoWeAre: [
-    "Team555 began with a powerful belief: the youth of Nepal hold the energy, creativity, and resilience to solve the challenges facing our communities today, not tomorrow.",
-    "From environmental action to educational support, health to community relief, we mobilize passionate young leaders across all 7 provinces to serve with purpose and lead with integrity.",
+    "Team555 started in 2024 as a group of young friends in Bhaktapur who believed they didn't need to wait to make a difference. Today we call ourselves टिम ५५५ परिवार, the Team555 family.",
+    "We are still new and still small. What we do is practical: forest clean-ups, blood donation camps, road-safety signs, drinking water stalls, and charity rides to schools, each one run by volunteers.",
   ],
 }
 
@@ -55,22 +70,22 @@ export const howWeWork: Step[] = [
   {
     icon: Ear,
     title: "Listen first",
-    description: "Every project starts with the community. Local leaders, teachers, and families tell us what they need most.",
+    description: "Every event starts with a real need: a littered trail, a dangerous bend in the road, a blood bank running low, a school short of supplies.",
   },
   {
     icon: Workflow,
     title: "Plan together",
-    description: "We design the work with local partners so it fits the place and keeps going after volunteers leave.",
+    description: "Volunteers meet to plan the day, the supplies, and the permissions, and work with local residents and health workers where needed.",
   },
   {
     icon: Users,
-    title: "Mobilize youth",
-    description: "Trained volunteers from local chapters do the work, from classrooms and clinics to riverbanks and hillsides.",
+    title: "Show up",
+    description: "Members and friends turn out on the day, from forest trails and street corners to blood donation camps and hillside schools.",
   },
   {
     icon: BarChart3,
-    title: "Measure and report",
-    description: "We track results and publish quarterly impact reports, so supporters can see exactly what changed.",
+    title: "Share what changed",
+    description: "We share photos and results after every event, so supporters can see exactly what was done.",
   },
 ]
 
@@ -84,79 +99,89 @@ export type Goal = {
   progress?: number
 }
 
-const districtsReached = siteStats.find((stat) => stat.label === "Districts reached")?.value ?? 0
-
+// Goals for a young group: each "where we are" line describes something the photos show has already happened.
 export const goals: Goal[] = [
   {
-    icon: MapPinned,
-    title: "Reach every district",
-    description: "Grow local chapters until young volunteers serve communities in all 77 districts of Nepal.",
-    progressLabel: `${districtsReached} of ${organization.totalDistricts} districts reached`,
-    progress: districtsReached / organization.totalDistricts,
+    icon: Trees,
+    title: "Keep forests and trails clean",
+    description: "Turn clean-ups into a regular habit, with anti-litter signs that keep places clean between drives.",
+    progressLabel: "Clean-up drives from February to July 2026, and anti-litter signs put up in April",
+  },
+  {
+    icon: HeartPulse,
+    title: "Make blood donation regular",
+    description: "Hold blood donation camps every few months so local blood banks can count on steady donors.",
+    progressLabel: "Two camps held in 2026",
+  },
+  {
+    icon: TrafficCone,
+    title: "Make dangerous roads safer",
+    description: "Put up road-safety signs on risky bends and village paths, and remind drivers to slow down.",
+    progressLabel: "First signs put up in May 2026",
   },
   {
     icon: GraduationCap,
-    title: "Keep students in school",
-    description: "Support students in remote villages with scholarships and mentors until they finish their education.",
-    progressLabel: "95% retention among supported students",
-    progress: 0.95,
+    title: "Support rural schools",
+    description: "Bring supplies to more schools in the hills through charity rides and donations.",
+    progressLabel: "First charity ride to a rural school in August 2026",
   },
   {
-    icon: Trees,
-    title: "Restore Nepal's forests",
-    description: "Replant deforested hillsides and build community nurseries that keep growing after planting day.",
-    progressLabel: "50,000+ trees planted across 100 hectares",
-  },
-  {
-    icon: Siren,
-    title: "Respond within a day",
-    description: "Keep trained teams ready to bring supplies and support within 24 hours of a disaster.",
-    progressLabel: "24-hour response network in all 7 provinces",
-  },
-  {
-    icon: Award,
-    title: "Grow the next leaders",
-    description: "Launch a youth leadership academy to train the next generation of community leaders.",
-    progressLabel: "Set out in our 2025 roadmap",
+    icon: MapPinned,
+    title: "Grow beyond Bhaktapur",
+    description: `Start volunteer groups outside ${organization.base}, one district at a time.`,
+    progressLabel: `Based in ${organization.base} today`,
   },
 ]
 
 export type Testimonial = {
   quote: string
-  author: string
+  /** Who is speaking, by role. Add a real name only with the person's consent. */
   role: string
-  location: string
-  image: string
+  /** The event the voice comes from. */
+  event: string
   /** Matches a project category so detail pages can show a relevant voice. */
   category: "Education" | "Environment" | "Healthcare" | "Community"
 }
 
+// PLACEHOLDER VOICES: written to match the real events in the photos, attributed by role only.
+// Replace each with a real quote (and a name, with consent) collected from a volunteer, donor, or teacher.
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Team555 changed my life. Through their scholarship program, I was able to complete my education and now I'm giving back to my community as a teacher.",
-    author: "Srijana Tamang",
-    role: "Scholarship Recipient, 2019",
-    location: "Sindhupalchok",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
-    category: "Education",
+      "I had never given blood before the camp. The team made it easy, and knowing it would reach someone who needed it made the morning worth it.",
+    role: "Blood donor",
+    event: "Blood donation programme, May 2026",
+    category: "Healthcare",
   },
   {
     quote:
-      "The reforestation project in our village brought our community together. We planted over 5,000 trees and learned sustainable farming practices that transformed our lives.",
-    author: "Ram Bahadur Gurung",
-    role: "Community Leader",
-    location: "Kaski",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+      "We filled far more bags than we expected. Seeing the trail clean at the end of the day is why I keep coming back.",
+    role: "Volunteer",
+    event: "Forest clean-up drive, May 2026",
     category: "Environment",
   },
   {
     quote:
-      "When the earthquake destroyed our village, Team555 was there within days. They helped us rebuild not just our homes, but our hope for the future.",
-    author: "Maya Devi Shrestha",
-    role: "Earthquake Survivor",
-    location: "Gorkha",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
-    category: "Community",
+      "Riding out to the school was the easy part. The students waiting for us in the yard is what stayed with me.",
+    role: "Rider",
+    event: "Charity ride to school, August 2026",
+    category: "Education",
   },
+]
+
+export type GalleryHighlight = {
+  photo: Photo
+  title: string
+  /** Uses the same four categories as projects and focus areas. */
+  category: Testimonial["category"]
+}
+
+/** The six real photos previewed on the home page (the first is the large tile). The full set lives on /gallery. */
+export const galleryHighlights: GalleryHighlight[] = [
+  { photo: photos.bloodCampBanner, title: "Blood donation programme", category: "Healthcare" },
+  { photo: photos.cleanupForestPath, title: "Forest clean-up", category: "Environment" },
+  { photo: photos.bloodDonorBanner, title: "Donors at the camp", category: "Healthcare" },
+  { photo: photos.roadSafetySign, title: "Road safety signs", category: "Community" },
+  { photo: photos.teamNamaste, title: "The team", category: "Community" },
+  { photo: photos.thorongLaFlag, title: "Our flag at Thorong La", category: "Community" },
 ]

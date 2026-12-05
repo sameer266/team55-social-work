@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/ui/page-hero"
+import { photos } from "@/lib/media"
 
 export function ProjectsHero() {
   return (
@@ -9,8 +10,8 @@ export function ProjectsHero() {
           Work that starts with <em>community</em>
         </>
       }
-      description="Explore initiatives in education, environmental action, healthcare, and community response, and find the one you want to join."
-      imageSrc="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1920&q=80"
+      description="Clean-up drives, blood donation camps, road-safety signs, and a charity ride to school: the campaigns we have run so far, and the ones you can join."
+      imageSrc={photos.trekGroupHill.src}
       jumpLinks={[
         { href: "#all-projects", label: "Browse all projects" },
         { href: "/what-we-do", label: "Our focus areas" },

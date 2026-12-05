@@ -53,17 +53,8 @@ export function PageHero({ tagline, title, description, imageSrc, centered = fal
               </ol>
             </nav>
           )}
-          <p
-            className={cn(
-              "mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent",
-              centered && "justify-center",
-            )}
-          >
-            <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
-            {tagline}
-            {centered && <span aria-hidden="true" className="h-px w-10 bg-accent/70" />}
-          </p>
-          <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl [&_em]:font-normal [&_em]:italic [&_em]:text-accent">
+          {/* No eyebrow above the title: the nav and breadcrumb already say which page this is */}
+          <h1 className="font-display text-5xl text-white sm:text-6xl lg:text-7xl">
             {title}
           </h1>
           <p

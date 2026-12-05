@@ -13,15 +13,15 @@ const faqs = [
   },
   {
     question: "Do I need any special skills or experience?",
-    answer: "Not at all! We welcome people from all backgrounds. Whether you're a student, professional, or retiree, there's meaningful work for you. We provide training for all activities and have roles that match various skill levels and interests.",
+    answer: "Not at all! We welcome people from all backgrounds. Whether you're a student, professional, or retiree, there's meaningful work for you. We show you what to do on the day, and there are roles for every skill level.",
   },
   {
-    question: "Can I volunteer from outside Kathmandu?",
-    answer: "Absolutely! We have active chapters in 75 districts across all 7 provinces of Nepal. If there isn't a chapter in your area, we can help you start one. We also have remote volunteering opportunities.",
+    question: "Can I volunteer from outside Bhaktapur?",
+    answer: "Most of our events happen in and around Bhaktapur today, and some, like charity rides and treks, go further. If you live elsewhere and want to start something in your area, write to us and we will help.",
   },
   {
     question: "How are donations used?",
-    answer: "100% of donations go directly to our programs. We maintain complete transparency with quarterly impact reports. Donors can choose to support specific initiatives like education, environment, healthcare, or community development.",
+    answer: "Donations pay for what our events need: rubbish bags and gloves, saplings, road-safety signs, drinking water, and school supplies. We share photos and results after every event, so you can see where your support went.",
   },
   {
     question: "What is the age requirement for volunteers?",
@@ -37,14 +37,13 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="section-y bg-background">
+    <section id="faq" className="section-y bg-secondary">
       <div className="site-container">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Header */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
               <SectionHeading
-                eyebrow="FAQ"
                 title={
                   <>
                     Common <em>questions</em>
@@ -78,7 +77,7 @@ export function FAQ() {
                       onClick={() => setOpenIndex(isOpen ? null : index)}
                       className="flex w-full items-center justify-between gap-6 py-6 text-left"
                     >
-                      <span className={cn("font-serif text-lg transition-colors sm:text-xl", isOpen ? "text-foreground" : "text-foreground/80")}>
+                      <span className={cn("font-display text-lg transition-colors sm:text-xl", isOpen ? "text-foreground" : "text-foreground/80")}>
                         {faq.question}
                       </span>
                       <span

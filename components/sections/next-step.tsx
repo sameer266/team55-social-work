@@ -1,48 +1,39 @@
 import Link from "next/link"
 import { ReactNode } from "react"
 import { ArrowRight } from "lucide-react"
+import { SectionHeading } from "@/components/ui/section-heading"
+import { joinCtaLabel } from "@/lib/site-content"
 
 interface NextStepProps {
-  eyebrow?: string
   title: ReactNode
   description: string
-  primary: { href: string; label: string }
+  /** Defaults to the site-wide join action, so every page asks for the same thing in the same words. */
+  primary?: { href: string; label: string }
   secondary?: { href: string; label: string }
 }
 
-/** Closing band that hands each page off to the next logical one, so no page is a dead end. */
-export function NextStep({ eyebrow = "Next step", title, description, primary, secondary }: NextStepProps) {
+/**
+ * Closing band that hands each page off to the next logical one, so no page is a dead end.
+ * A full-width flag-blue band: heading on the left, actions on the right. No frame, glow, or label.
+ */
+export function NextStep({ title, description, primary = { href: "/join", label: joinCtaLabel }, secondary }: NextStepProps) {
   return (
-    <section className="section-y bg-background">
-      <div className="site-container">
-        <div className="relative overflow-hidden rounded-3xl bg-primary px-6 py-14 text-center sm:px-12 md:py-20">
-          {/* Fine rule frame and soft glow: quiet classic details */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-2xl border border-primary-foreground/15 sm:inset-4" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
-          <div className="relative mx-auto max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
-            <h2 className="mt-5 font-serif text-3xl leading-tight text-primary-foreground sm:text-4xl lg:text-5xl [&_em]:font-normal [&_em]:italic [&_em]:text-accent">
-              {title}
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl leading-relaxed text-primary-foreground/80">{description}</p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href={primary.href}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
-              >
-                {primary.label}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              {secondary && (
-                <Link
-                  href={secondary.href}
-                  className="inline-flex h-12 items-center rounded-full border border-primary-foreground/30 px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
-                >
-                  {secondary.label}
-                </Link>
-              )}
-            </div>
-          </div>
+    <section className="section-y bg-primary">
+      <div className="site-container grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <SectionHeading tone="dark" title={title} description={description} className="lg:col-span-7" />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8 lg:col-span-5 lg:justify-end">
+          <Link href={primary.href} className="btn bg-crimson text-crimson-foreground hover:bg-crimson/90">
+            {primary.label}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          {secondary && (
+            <Link
+              href={secondary.href}
+              className="inline-flex min-h-11 items-center font-semibold text-primary-foreground underline decoration-primary-foreground/40 underline-offset-8 hover:decoration-primary-foreground"
+            >
+              {secondary.label}
+            </Link>
+          )}
         </div>
       </div>
     </section>

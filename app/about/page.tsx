@@ -4,7 +4,6 @@ import { StorySection } from "@/components/about/story-section"
 import { MissionSection } from "@/components/sections/mission-section"
 import { ValuesSection } from "@/components/about/values-section"
 import { TimelineSection } from "@/components/about/timeline-section"
-import { TeamSection } from "@/components/about/team-section"
 import { JoinCTA } from "@/components/about/join-cta"
 
 export const metadata: Metadata = {
@@ -21,7 +20,6 @@ export default function AboutPage() {
       <MissionSection showAboutLink={false} />
       <ValuesSection />
       <TimelineSection />
-      <TeamSection />
       <JoinCTA />
     </>
   )
