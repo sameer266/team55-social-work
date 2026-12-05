@@ -5,10 +5,10 @@ import { SectionHeading } from "@/components/ui/section-heading"
 import { focusAreas } from "@/lib/focus-areas"
 import { cn } from "@/lib/utils"
 
-/** The four focus areas, photo first, each linking to its detail page. One headline figure each, no boxes. */
+/** The six focus areas, photo first, each linking to its detail page. One headline figure each, no boxes. */
 export function FocusAreasGrid() {
   return (
-    <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {focusAreas.map((area) => {
         const lead = area.outcomes[0]
         return (
@@ -46,8 +46,8 @@ export function FocusAreasSection({ className }: { className?: string }) {
       <div className="site-container">
         <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            title="Four kinds of work"
-            description="Forest clean-ups, blood donation camps, road-safety signs, and charity rides to schools. Each one is run by our volunteers."
+            title="Six kinds of work"
+            description="Forest clean-ups, blood donation camps, road-safety signs, charity rides to schools, events and concerts, and support for other groups. Each one is run by our volunteers."
           />
           <Link
             href="/what-we-do"

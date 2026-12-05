@@ -1,4 +1,4 @@
-// The four kinds of work Team555 does. Each has its own detail page at /what-we-do/[slug].
+// The six kinds of work Team555 does. Each has its own detail page at /what-we-do/[slug].
 // Written from the team's own photos and videos (all dated 2026), so every claim matches something on the site.
 // Outcomes are small on purpose: the group was founded in 2024.
 
@@ -10,6 +10,10 @@ import {
   LifeBuoy,
   type LucideIcon,
   Megaphone,
+  Music,
+  CalendarCheck,
+  Handshake,
+  HandHeart,
   Package,
   School,
   Signpost,
@@ -122,6 +126,50 @@ export const focusAreas: FocusArea[] = [
     outcomes: [
       { value: "May 2026", label: "First road-safety signs" },
       { value: "Apr 2026", label: "Drinking water stall" },
+    ],
+  },
+  {
+    slug: "events",
+    category: "Events",
+    title: "Events and music",
+    icon: Music,
+    image: photos.concertSupporter.src,
+    tagline: "Bringing people together through music, concerts and community events.",
+    summary: "Event management and support for concerts, music nights and community events.",
+    context: [
+      "Concerts and community events bring hundreds of young people into one place. They are a chance to have fun together, and to show what young volunteers can do.",
+      "Team555 helps manage and support events, from concerts and music programmes to community gatherings. We have already been an official supporter of a live concert, with our logo on the main stage screen.",
+    ],
+    approach: [
+      { icon: CalendarCheck, title: "Event management", description: "Planning, volunteers, and on-the-day coordination for community events." },
+      { icon: Music, title: "Concerts and music", description: "Supporting concerts and music programmes as a partner and volunteer team." },
+      { icon: Users, title: "Volunteers on the ground", description: "Members at the venue helping the crowd and the organisers." },
+    ],
+    outcomes: [
+      { value: "1", label: "Live concert supported" },
+      { value: "On stage", label: "Named as an official supporter" },
+    ],
+  },
+  {
+    slug: "support-groups",
+    category: "Support groups",
+    title: "Support for groups",
+    icon: Handshake,
+    image: photos.teamCertificate.src,
+    tagline: "Standing beside other groups, clubs and organisations doing good work.",
+    summary: "Volunteers and support for community groups, clubs, and organisations in and around Bhaktapur.",
+    context: [
+      "Many good causes are run by small groups and clubs with big ideas and not enough hands. Sometimes what they need most is a team that will turn up.",
+      "Team555 supports other groups and organisations with volunteers, promotion, and help on the day. If your group is planning something for the community, get in touch.",
+    ],
+    approach: [
+      { icon: Handshake, title: "Partner with groups", description: "Working alongside community groups, clubs, and organisations." },
+      { icon: HandHeart, title: "Volunteer support", description: "Members who give their time to help other groups' programmes." },
+      { icon: Megaphone, title: "Spread the word", description: "Sharing partner groups' events and causes with our members." },
+    ],
+    outcomes: [
+      { value: "Open", label: "To requests from community groups" },
+      { value: "Bhaktapur", label: "And nearby areas" },
     ],
   },
 ]

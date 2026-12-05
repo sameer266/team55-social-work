@@ -95,6 +95,9 @@ const items: Omit<MediaItem, "id">[] = [
   fromPhoto(photos.roadSafetySign2, { title: "Slow down", date: "14 May 2026", category: "community", description: "A road-safety sign beside a village path." }),
   fromPhoto(photos.communityVisit, { title: "With our neighbours", date: "29 Jun 2026", category: "community", description: "Volunteers with local elders outside a traditional brick house." }),
 
+  // Events
+  fromPhoto(photos.concertSupporter, { title: "Supporting live music", category: "events", description: "Team555 on the big stage screen as an official supporter of a live concert." }),
+
   // Hikes and treks
   fromPhoto(photos.hikeGroup, { title: "The August hike", date: "8 Aug 2026", category: "events", albumId: 5, description: "Members and friends on a hilltop during the August hike." }),
   fromVideo(videos.hikeSlope, { title: "Up the hillside", category: "events", albumId: 5, description: "The group climbing a hillside on the August hike." }),
@@ -120,7 +123,6 @@ const items: Omit<MediaItem, "id">[] = [
   fromPhoto(photos.teamFlagMonastery, { title: "Flag at the monastery", date: "4 Jul 2026", category: "events", description: "The Team555 flag in front of a monastery hung with prayer flags." }),
   fromPhoto(photos.teamFlagStatue, { title: "Flag and statue", category: "events", description: "Members holding the team flag in front of a statue." }),
   fromPhoto(photos.teamGroupTent, { title: "Together", category: "events", description: "Team555 members outside an event tent." }),
-  fromPhoto(photos.concertSupporter, { title: "On the big screen", category: "events", description: "The Team555 logo on a concert stage screen as an event supporter." }),
 ]
 
 const mediaItems: MediaItem[] = items.map((item, index) => ({ id: index + 1, ...item }))
@@ -133,7 +135,7 @@ const categories: { value: CategoryType; label: string }[] = [
   { value: "healthcare", label: "Blood donation" },
   { value: "education", label: "Schools" },
   { value: "community", label: "Community" },
-  { value: "events", label: "Team and treks" },
+  { value: "events", label: "Events and treks" },
 ]
 
 const categoryLabel = (value: CategoryType) => categories.find((cat) => cat.value === value)?.label ?? value

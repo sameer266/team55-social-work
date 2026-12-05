@@ -17,7 +17,7 @@ import { photos, type Photo } from "@/lib/media"
 
 export const siteContact = {
   email: "hello@team555.org",
-  phone: "+977 1-456-7890",
+  phone: "+977 984-963-7600",
   address: "Bhaktapur, Nepal",
   /** Public profile URLs. Leave a value empty and its icon is hidden in the footer. */
   social: {

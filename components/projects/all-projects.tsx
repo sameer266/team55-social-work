@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 type Area = "All" | SocialProject["category"]
 type SortKey = "featured" | "volunteers" | "title"
 
-const areas: Area[] = ["All", "Education", "Environment", "Healthcare", "Community"]
+const areas: Area[] = ["All", "Education", "Environment", "Healthcare", "Community", "Events", "Support groups"]
 
 const sortOptions: { value: SortKey; label: string }[] = [
   { value: "featured", label: "Featured" },

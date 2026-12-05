@@ -111,7 +111,8 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
         </div>
       </section>
 
-      {/* Programs in this area */}
+      {/* Programs in this area (hidden for a new area with no projects yet) */}
+      {(projects.length > 0 || voice) && (
       <section className="section-y bg-background">
         <div className="site-container">
           <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -139,6 +140,7 @@ export default async function FocusAreaPage({ params }: FocusAreaPageProps) {
           )}
         </div>
       </section>
+      )}
 
       {/* Other areas */}
       <section className="border-t border-border bg-background py-14">

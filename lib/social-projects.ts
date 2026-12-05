@@ -2,7 +2,7 @@ import { photos } from "@/lib/media"
 
 export type SocialProject = {
   id: string
-  category: "Education" | "Environment" | "Healthcare" | "Community"
+  category: "Education" | "Environment" | "Healthcare" | "Community" | "Events" | "Support groups"
   title: string
   description: string
   image: string
@@ -136,6 +136,23 @@ export const socialProjects: SocialProject[] = [
       "Stock up on bottled water ahead of the day",
       "Set up the stall in a busy square",
       "Hand out water to anyone who needs it",
+    ],
+  },
+  {
+    id: "community-3",
+    category: "Events",
+    title: "Supporting live music",
+    description: "Team555 was an official supporter of a live concert, with our logo on the big stage screen in front of the crowd.",
+    image: photos.concertSupporter.src,
+    location: "Concert stage",
+    volunteers: "Team555",
+    year: "Live event",
+    achievements: ["Named as an event supporter", "Our logo on the main stage screen", "Team555 in front of a big crowd"],
+    challenge: "Concerts bring thousands of young people together, and they are a chance to show what a youth volunteer group does.",
+    approach: [
+      "Partner with the organisers as a supporter",
+      "Share the Team555 name and logo on stage",
+      "Meet young people in the crowd who want to get involved",
     ],
   },
 ]

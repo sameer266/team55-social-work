@@ -7,9 +7,11 @@ import { siteContact } from "@/lib/site-content"
 import { cn } from "@/lib/utils"
 
 const interests = [
-  "Education", "Environment", "Healthcare", "Community",
-  "Leadership", "Events", "Media", "Fundraising"
+  "Environment", "Blood donation", "Education", "Community",
+  "Events and music", "Support groups", "Media", "Fundraising"
 ]
+
+const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "Don't know"]
 
 const provinces = ["Province 1", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim"]
 
@@ -49,12 +51,12 @@ export function JoinForm() {
                 </span>
                 {siteContact.email}
               </a>
-              <p className="flex items-center gap-3 text-sm text-foreground">
+              <a href={`tel:${siteContact.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 text-sm text-foreground hover:text-accent-ink">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-accent-ink ring-1 ring-border">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
                 {siteContact.phone}
-              </p>
+              </a>
               <p className="flex items-center gap-3 text-sm text-foreground">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-accent-ink ring-1 ring-border">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -85,6 +87,38 @@ export function JoinForm() {
                 <div>
                   <label htmlFor="join-phone" className={labelClass}>Phone number</label>
                   <input id="join-phone" type="tel" autoComplete="tel" placeholder="+977" className={fieldClass} />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="join-citizenship" className={labelClass}>Citizenship number</label>
+                  <input
+                    id="join-citizenship"
+                    name="citizenshipNumber"
+                    type="text"
+                    inputMode="text"
+                    autoComplete="off"
+                    required
+                    placeholder="e.g. 27-01-75-01234"
+                    aria-describedby="join-citizenship-hint"
+                    className={fieldClass}
+                  />
+                  <p id="join-citizenship-hint" className="mt-1.5 text-xs text-muted-foreground">
+                    As written on your नागरिकता. Used only to verify volunteers.
+                  </p>
+                </div>
+                <div>
+                  <label htmlFor="join-blood-group" className={labelClass}>Blood group</label>
+                  <div className="relative">
+                    <select id="join-blood-group" name="bloodGroup" defaultValue="" required className={cn(fieldClass, "appearance-none pr-10")}>
+                      <option value="" disabled>Select blood group</option>
+                      {bloodGroups.map((group) => (
+                        <option key={group}>{group}</option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1.5 text-xs text-muted-foreground">Helps us find donors quickly for blood donation camps.</p>
                 </div>
               </div>
               <div>

@@ -11,7 +11,7 @@ import { photos } from "@/lib/media"
 export const metadata: Metadata = {
   title: "What We Do - Team555 Nepal",
   description:
-    "Team555 Nepal works in four areas: education, environmental action, community health, and community response. See how we work and the goals we are working toward.",
+    "Team555 Nepal works in six areas: support for schools, clean-ups and planting, blood donation, community service, events and music, and support for other groups. See how we work and the goals we are working toward.",
 }
 
 export default function WhatWeDoPage() {
@@ -19,12 +19,8 @@ export default function WhatWeDoPage() {
     <>
       <PageHero
         tagline="What We Do"
-        title={
-          <>
-            Four areas, one <em>commitment</em>
-          </>
-        }
-        description="Forest clean-ups and tree planting, blood donation camps, road-safety signs and water stalls, and charity rides to rural schools."
+        title="Six areas, one commitment"
+        description="Forest clean-ups and tree planting, blood donation camps, road-safety signs and water stalls, charity rides to rural schools, events and concerts, and support for other groups."
         imageSrc={photos.cleanupDriveBags.src}
         jumpLinks={focusAreas.map((area) => ({ href: `/what-we-do/${area.slug}`, label: area.title }))}
       />

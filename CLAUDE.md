@@ -33,7 +33,7 @@ components/<page>/       sections used by one page (home/, about/, projects/, jo
 components/sections/     sections shared by several pages (mission, focus areas, testimonials…)
 components/ui/           shadcn primitives + site primitives: page-hero.tsx, section-heading.tsx
 lib/site-content.ts      org copy, stats, contact details — single source of truth
-lib/focus-areas.ts       the 4 focus areas (drives /what-we-do/[slug])
+lib/focus-areas.ts       the 6 focus areas (drives /what-we-do/[slug])
 lib/social-projects.ts   project list (drives /projects and /projects/[id])
 ```
 

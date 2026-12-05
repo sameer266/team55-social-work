@@ -63,7 +63,7 @@ export const photos = {
   teamFlagMonastery: photo("team-flag-monastery.jpg", "A member holding up the Team555 flag in front of a monastery with prayer flags"),
   teamCertificate: photo("team-certificate.jpg", "Team555 members holding the team flag and a framed certificate"),
   teamLineup: photo("team-lineup.jpg", "Team555 members standing in a line in a courtyard"),
-  concertSupporter: photo("concert-supporter-screen.jpg", "The Team555 logo on a concert stage screen as an event supporter"),
+  concertSupporter: photo("concert-supporter-screen.jpg", "The Team555 logo on a concert stage screen, captioned Supported by"),
   trekMountainLake: photo("trek-annapurna-lake.jpg", "A member in a Team555 shirt beside prayer flags at a mountain lake"),
   hikeGroup: photo("hike-group.jpg", "A large group of members and friends on a hilltop during the August hike"),
   hikeGroupSelfie: photo("hike-group-selfie.jpg", "A group selfie with members and friends on the August hike"),
