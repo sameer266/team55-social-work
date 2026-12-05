@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUp, Facebook, Instagram, Twitter, Youtube, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowRight, ArrowUp, Heart, Facebook, Instagram, Twitter, Youtube, Mail, MapPin, Phone } from "lucide-react"
 import { focusAreas } from "@/lib/focus-areas"
 import { joinCtaLabel, organization, siteContact } from "@/lib/site-content"
 
@@ -188,6 +188,17 @@ export function Footer() {
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
               Back to top
             </a>
+          </div>
+        </div>
+
+        {/* Developer credit */}
+        <div className="border-t border-background/10">
+          <div className="site-container flex justify-center py-5">
+            <p className="inline-flex items-center gap-1.5 text-sm text-background/60">
+              Developed with
+              <Heart className="h-4 w-4 fill-crimson text-crimson" aria-label="love" />
+              by <span className="font-semibold text-background">Sameer</span>
+            </p>
           </div>
         </div>
       </div>
