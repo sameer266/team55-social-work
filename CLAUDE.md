@@ -112,7 +112,9 @@ Patterns to reuse instead of reinventing:
 - `public/images/IMG_6029.HEIC` can't be displayed by most browsers — convert to JPG/WebP before using.
 - Testimonials (`lib/site-content.ts`) are placeholder quotes written to match real events. Replace with real, consented quotes.
 - `ignoreBuildErrors: true` in `next.config.mjs`. Remote images must be listed in `images.remotePatterns` there.
-- Forms (`join-form.tsx`, footer newsletter) have no backend yet.
+- The Join form sends each submission by email (server action `app/join/actions.ts`, nodemailer + Gmail SMTP).
+  Needs `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `JOIN_FORM_TO` in `.env.local` locally and in the host's env vars in production.
+  The footer newsletter form still has no backend.
 - Social URLs (`siteContact.social`) are empty, so the icons are hidden; `/privacy` and `/terms` don't exist, so the footer `legalLinks` list is empty.
 - Set `NEXT_PUBLIC_SITE_URL` in production (used for absolute Open Graph URLs; falls back to https://team555.org).
 - ESLint is referenced by `npm run lint` but not installed.
