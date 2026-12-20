@@ -14,7 +14,7 @@ donors, and partner organisations. Every page should move a visitor toward **Joi
 
 ## Commands
 
-Package manager is **npm** (`package-lock.json` / `node_modules/.package-lock.json`). A stale `pnpm-lock.yaml` also exists — don't use pnpm.
+Package manager is **npm** (`package-lock.json`). Don't add a `pnpm-lock.yaml` or `yarn.lock`: Vercel picks its installer from the lockfile, and a stale pnpm lockfile broke the deploy.
 
 ```bash
 npm run dev     # http://localhost:3000
