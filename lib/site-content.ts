@@ -42,7 +42,7 @@ export type SiteStat = {
 export const siteStats: SiteStat[] = [
   { value: 50, suffix: "+", label: "Active volunteers" },
   { value: 10, suffix: "+", label: "Events in 2026" },
-  { value: 4, suffix: "+", label: "Clean-up drives" },
+  { value: 5, suffix: "+", label: "Clean-up drives" },
   { value: 2, suffix: "", label: "Blood donation camps" },
 ]
 

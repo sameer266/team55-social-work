@@ -20,6 +20,23 @@ export type SocialProject = {
 // Volunteer counts are what the group photos show, rounded down.
 export const socialProjects: SocialProject[] = [
   {
+    id: "chapakharka-cleanup",
+    category: "Environment",
+    title: "Chapakharka clean-up",
+    description: "Members cleared litter from the hilltop pine forest at Chapakharka and put up anti-litter signs with partner groups.",
+    image: photos.chapakharkaTeamGroup.src,
+    location: "Chapakharka",
+    volunteers: "10+",
+    year: "19 Dec 2026",
+    achievements: ["Hilltop cleared of litter", "Anti-litter signs put up with partner groups", "Our latest clean-up"],
+    challenge: "Picnic spots like Chapakharka draw crowds, and the litter they leave behind stays on the hillside.",
+    approach: [
+      "Walk the hilltop and slopes with gloves and rubbish bags",
+      "Bag the litter and line the bags up for collection",
+      "Put up signs asking visitors to take their waste with them",
+    ],
+  },
+  {
     id: "environment",
     category: "Environment",
     title: "Forest clean-up drives",

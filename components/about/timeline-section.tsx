@@ -10,6 +10,7 @@ const milestones = [
   { date: "Jun 2026", title: "Tree planting day", description: "Volunteers plant saplings by hand on a wooded slope. Clean-up drives continue through July." },
   { date: "Aug 2026", title: "Charity ride to school", description: "Team555 riders join a charity ride to a hillside school, bringing supplies for the students." },
   { date: "Nov 2026", title: "Flag at Thorong La", description: "Members carry the Team555 flag over Thorong La, one of the highest trekking passes in the world." },
+  { date: "Dec 2026", title: "Chapakharka clean-up", description: "Members clear litter from the hilltop pine forest at Chapakharka and put up anti-litter signs with partner groups." },
   { date: "Next", title: "What comes next", description: "Regular blood donation camps, more road-safety signs, more school visits, and volunteers beyond Bhaktapur." },
 ]
 
@@ -24,8 +25,8 @@ export function TimelineSection() {
           />
         </div>
 
-        {/* Reads as a timeline: a rule with a marker per milestone, laid out in rows of four on desktop */}
-        <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Reads as a timeline: a rule with a marker per milestone, laid out in rows of three on desktop */}
+        <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {milestones.map((milestone, index) => {
             const isLast = index === milestones.length - 1
             return (

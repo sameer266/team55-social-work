@@ -69,6 +69,13 @@ export const photos = {
   hikeGroupSelfie: photo("hike-group-selfie.jpg", "A group selfie with members and friends on the August hike"),
   hikeBuddhaStatue: photo("hike-buddha-statue.jpg", "A golden Buddha statue seen on the August hike"),
   hikeMistyRoad: photo("hike-misty-road.jpg", "A hiker looking out over misty hills on the August hike"),
+
+  // Chapakharka clean-up, 19 Dec 2026
+  chapakharkaTeamGroup: photo("chapakharka-team-group.jpg", "Four Team555 members giving a thumbs up on the hilltop at Chapakharka"),
+  chapakharkaTeamSitting: photo("chapakharka-team-sitting.jpg", "Team555 members resting among the pine trees at Chapakharka"),
+  chapakharkaBagsCollected: photo("chapakharka-bags-collected.jpg", "Full rubbish bags lined up at Chapakharka after the clean-up"),
+  chapakharkaCarryingBags: photo("chapakharka-carrying-bags.jpg", "A volunteer dragging two full rubbish bags across the hilltop at Chapakharka"),
+  chapakharkaPickingUp: photo("chapakharka-picking-up.jpg", "Volunteers picking up litter on the slopes of Chapakharka"),
 } satisfies Record<string, Photo>
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -111,4 +118,7 @@ export const videos = {
   flagInForest: video("flag-in-forest", "The Team555 flag in the forest"),
   hikeSlope: video("hike-slope", "The group climbing a hillside on the August hike", "8 Aug 2026"),
   hikeWalk: video("hike-walk", "Walking the trail on the August hike", "8 Aug 2026"),
+  chapakharkaSign: video("chapakharka-sign", "A Don't Litter Waste sign with the Team555 logo on a pine tree at Chapakharka", "19 Dec 2026"),
+  chapakharkaBags: video("chapakharka-bags", "Filling and lining up rubbish bags at Chapakharka", "19 Dec 2026"),
+  chapakharkaBagging: video("chapakharka-bagging", "A volunteer bagging rubbish on the hillside at Chapakharka", "19 Dec 2026"),
 } satisfies Record<string, Video>

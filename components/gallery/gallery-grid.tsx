@@ -34,6 +34,7 @@ const albums: Album[] = [
   { id: 3, name: "Charity ride to school", cover: photos.charityRideSchool },
   { id: 4, name: "Tree planting", cover: { src: videos.treePlantingDigging.poster, alt: videos.treePlantingDigging.title } },
   { id: 5, name: "Hikes and treks", cover: photos.hikeGroup },
+  { id: 6, name: "Chapakharka clean-up", cover: photos.chapakharkaTeamGroup },
 ]
 
 type ItemInput = Omit<MediaItem, "id" | "image" | "alt">
@@ -47,6 +48,16 @@ const fromVideo = (video: Video, rest: Omit<ItemInput, "video" | "date">) => ({
 })
 
 const items: Omit<MediaItem, "id">[] = [
+  // Chapakharka clean-up, 19 Dec 2026 (newest first)
+  fromVideo(videos.chapakharkaBags, { title: "Bags lined up", category: "environment", albumId: 6, description: "Filling and lining up rubbish bags on the hilltop at Chapakharka." }),
+  fromPhoto(photos.chapakharkaTeamGroup, { title: "Clean-up crew at Chapakharka", date: "19 Dec 2026", category: "environment", albumId: 6, description: "Members on the hilltop at Chapakharka before the clean-up." }),
+  fromVideo(videos.chapakharkaSign, { title: "Don't litter", category: "environment", albumId: 6, description: "An anti-litter sign with the Team555 logo, put up with partner groups on a pine tree." }),
+  fromPhoto(photos.chapakharkaPickingUp, { title: "Picking up litter", date: "19 Dec 2026", category: "environment", albumId: 6, description: "Volunteers clearing the slopes at Chapakharka." }),
+  fromPhoto(photos.chapakharkaCarryingBags, { title: "Hauling it out", date: "19 Dec 2026", category: "environment", albumId: 6, description: "Dragging two full rubbish bags across the hilltop." }),
+  fromVideo(videos.chapakharkaBagging, { title: "Bagging up", category: "environment", albumId: 6, description: "Bagging rubbish on the hillside at Chapakharka." }),
+  fromPhoto(photos.chapakharkaBagsCollected, { title: "What we collected", date: "19 Dec 2026", category: "environment", albumId: 6, description: "Full rubbish bags lined up at the end of the day." }),
+  fromPhoto(photos.chapakharkaTeamSitting, { title: "A break among the pines", date: "19 Dec 2026", category: "environment", albumId: 6, description: "Members resting at Chapakharka." }),
+
   // Clean-up drives
   fromVideo(videos.cleanupSteps, { title: "Carrying it out", category: "environment", albumId: 1, description: "A volunteer hauls a full bag of rubbish up the stone steps at the July clean-up." }),
   fromPhoto(photos.cleanupGroupForest, { title: "Our biggest clean-up", date: "16 May 2026", category: "environment", albumId: 1, description: "More than 50 volunteers with the rubbish they cleared from the forest in a single day." }),
